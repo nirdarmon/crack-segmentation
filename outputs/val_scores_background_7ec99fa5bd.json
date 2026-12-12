@@ -1,0 +1,12 @@
+{
+ "micro_dice": 0.0,
+ "micro_iou": 0.0,
+ "micro_precision": 0.0,
+ "micro_recall": 0.0,
+ "macro_dice": 0.8352408836837902,
+ "pixel_accuracy": 0.9865688052874219,
+ "tp": 0,
+ "fp": 0,
+ "fn": 9921036,
+ "tn": 728735220
+}

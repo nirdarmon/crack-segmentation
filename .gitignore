@@ -1,0 +1,52 @@
+# Dataset and archives - never commit. The extracted set is ~683 MB.
+data/
+
+# Local reference material, not part of the project.
+examples/
+
+# Generated artifacts
+outputs/*
+*.pt
+*.pth
+*.parquet
+
+# Cache files of the rendered notebook, committed so anyone who clones the repo can
+# re-run it with the cache flags (cell 5) instead of retraining.
+# Only the current hashed files are whitelisted; stale proposal-era files stay out.
+# After retraining, replace the old hash here with the new one.
+!outputs/split.csv
+!outputs/patch_index_d8f8164a8a.parquet
+!outputs/logistic_regression_2eedc4be2f.joblib
+!outputs/val_scores_background_7ec99fa5bd.json
+!outputs/val_scores_otsu_ab5bffdfdf.json
+!outputs/val_scores_black_hat_73fed81d17.json
+!outputs/val_scores_logistic_regression_8b2ae7a4e4.json
+!outputs/logistic_regression_threshold_sweep_fdbef6f3c2.json
+!outputs/unet_b415417a6f.pt
+!outputs/unet_resnet34_6920ff3593.pt
+!outputs/postprocessing_val_3a2ebbcaf8.json
+!outputs/test_scores_8bd85ff194.json
+!outputs/model_comparison.csv
+!outputs/test_comparison.csv
+
+# Jupyter / Python
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.virtual_documents/
+
+# Environments and editors
+.venv/
+venv/
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# NOTE: crack_segmentation.ipynb is committed WITH its outputs, so it reads as a
+# finished report. Do not strip outputs (no nbstripout).
+# outputs/split.csv must be committed (whitelisted above): the train/val/test
+# assignment is frozen.

@@ -1,0 +1,41 @@
+# Concrete crack segmentation - project dependencies.
+# Versions are the ones the notebook was actually executed with, on
+# Python 3.14.6, Windows 11, NVIDIA RTX 3060 Laptop 6 GB.
+#
+# Install with:  pip install -r requirements.txt
+# The line below adds PyTorch's CUDA 12.6 wheel index alongside PyPI so the
+# +cu126 torch/torchvision builds resolve; everything else comes from PyPI.
+--extra-index-url https://download.pytorch.org/whl/cu126
+
+# --- Deep learning -----------------------------------------------------------
+# The +cu126 builds live ONLY on the index above, not on PyPI.
+# A CPU-only torch will still run the notebook, just far slower.
+torch==2.13.0+cu126
+
+# --- Core numeric / data -----------------------------------------------------
+numpy==2.4.6
+pandas==3.0.5
+pyarrow==25.0.0          # parquet engine for the patch metadata table
+scikit-learn==1.9.0
+
+# --- Image processing --------------------------------------------------------
+pillow==12.3.0           # JPEG decoding, EXIF orientation handling
+opencv-python==5.0.0.93  # CLAHE, adaptive threshold, morphology
+scikit-image==0.26.0     # multiscale filter bank, Otsu, connected components
+ImageHash==4.3.2         # perceptual hashing for near-duplicate detection
+
+# --- Visualization -----------------------------------------------------------
+matplotlib==3.11.1
+seaborn==0.13.2
+
+# --- Notebook ----------------------------------------------------------------
+jupyterlab==4.5.9
+ipykernel==7.3.0
+tqdm==4.70.0             # progress bars (tqdm.auto)
+ipywidgets==8.1.8        # REQUIRED by tqdm.auto - without it the bars fall back
+                         # to text on stderr instead of rendering as widgets
+nbconvert==7.17.1        # exporting the executed notebook to HTML
+
+# --- Also imported by the notebook -------------------------------------------
+torchvision==0.28.0+cu126  # ImageNet-pretrained ResNet34 encoder
+plotly==6.9.0              # interactive t-SNE explorer in the EDA chapter
